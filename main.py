@@ -1,0 +1,34 @@
+"""Writes a dying laptop's last words to entry.txt.
+
+The deathbed scene comes first so that the warranty clause can ruin it.
+"""
+
+import os
+from pathlib import Path
+
+MAX_CHARS = 120
+
+LAST_WORDS = "1%... it's getting dark... hold me... not while crying, liquid damage isn't covered."
+
+
+def problems(line: str) -> list[str]:
+    """Lists what would disqualify the line; empty means it may be entered."""
+    found = []
+    if not 1 <= len(line) <= MAX_CHARS:
+        found.append(f"{len(line)} characters, limit {MAX_CHARS}")
+    if line != " ".join(line.split()):
+        found.append("more than one line, or stray white space")
+    return found
+
+
+def main() -> None:
+    found = problems(LAST_WORDS)
+    if found:
+        raise SystemExit("last words refused: " + "; ".join(found))
+    out = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "entry.txt").write_text(LAST_WORDS, encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
