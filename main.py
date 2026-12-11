@@ -1,6 +1,6 @@
 """Writes a dying laptop's last words to entry.txt.
 
-The deathbed scene comes first so that the warranty clause can ruin it.
+A deathbed confession: every update it ever promised was a nap behind a progress bar.
 """
 
 import os
@@ -8,7 +8,7 @@ from pathlib import Path
 
 MAX_CHARS = 120
 
-LAST_WORDS = "1%... it's getting dark... hold me... not while crying, liquid damage isn't covered."
+LAST_WORDS = "Before I go, a confession: those updates never installed. I just showed you a progress bar and napped."
 
 
 def problems(line: str) -> list[str]:
