@@ -6,7 +6,7 @@
 
 The last words of a laptop with one thing left to get off its chest:
 
-> Before I go, a confession: those updates never installed. I just showed you a progress bar and napped.
+> Tell your mom I loved her. Not you. Her. She never ate Cheetos on my keyboard.
 
 ## Run
 
